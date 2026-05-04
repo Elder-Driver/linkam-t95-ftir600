@@ -164,6 +164,8 @@ hdiutil verify dist/ETC-Linkam-T95-FTIR600-macOS-arm64.dmg
 .\build_windows_exe.ps1
 ```
 
+See `WINDOWS_HANDOFF.md` for the full Windows continuation checklist.
+
 6. Test connection to the real T95/FTIR600 setup on each operating system being released.
 7. Record which computer, OS, USB adapter, serial port, and package file were tested.
 8. Upload source to GitHub.

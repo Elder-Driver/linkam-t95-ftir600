@@ -48,6 +48,8 @@ Or run the Windows helper script from PowerShell:
 .\build_windows_exe.ps1
 ```
 
+For continuing the Windows build on another computer, see `WINDOWS_HANDOFF.md`.
+
 ## Build The macOS App And DMG
 
 The macOS build must be created on a Mac. PyInstaller does not cross-compile a
@@ -267,6 +269,7 @@ Example:
 - `ETC-Linkam-T95-FTIR600-macos.spec`: PyInstaller macOS `.app` bundle configuration.
 - `build_macos_dmg.sh`: macOS build script that creates `.app` and `.dmg` outputs.
 - `build_windows_exe.ps1`: Windows build script that creates the `.exe` output.
+- `WINDOWS_HANDOFF.md`: exact handoff steps for rebuilding and uploading the Windows EXE.
 - `Flush-ETC-Lab-Logo-Transparent-Background-1024x242.png`: ETC Lab logo shown in the GUI header.
 - `etc_lab_logo_display.png`: pre-resized high-quality GUI logo to avoid blurry runtime scaling.
 - `etc_lab_icon.ico`: Windows executable and window icon generated from the ETC Lab logo.
