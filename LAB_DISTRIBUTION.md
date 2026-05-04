@@ -7,14 +7,18 @@ the FTIR600 stage.
 
 For Mac users with Apple Silicon Macs:
 
-- `ETC-Linkam-T95-PE-macOS-arm64.dmg`
+- `ETC-Linkam-T95-FTIR600-macOS-arm64.dmg`
 
 For Windows users:
 
-- `ETC-Linkam-T95-PE.exe`
+- `ETC-Linkam-T95-FTIR600.exe`
 
 Keep source code in GitHub. Put packaged `.dmg` and `.exe` files in GitHub
 Releases rather than committing them directly to the repository.
+
+Do not distribute an older `ETC-Linkam-T95-PE.exe` binary as an FTIR600 build.
+That older name was used during early Peltier-oriented testing and may contain
+the wrong safety limits unless it has been rebuilt from the current source.
 
 ## Safety Defaults In This App
 
@@ -40,12 +44,12 @@ procedure are appropriate for the selected temperature and ramp.
 ## macOS Install
 
 1. Open the `.dmg`.
-2. Drag `ETC-Linkam-T95-PE.app` into `Applications`.
+2. Drag `ETC-Linkam-T95-FTIR600.app` into `Applications`.
 3. On first launch, if macOS blocks the app, control-click the app and choose `Open`.
 4. If macOS still blocks it, open Terminal and run:
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/ETC-Linkam-T95-PE.app
+xattr -dr com.apple.quarantine /Applications/ETC-Linkam-T95-FTIR600.app
 ```
 
 5. Launch the app and wait for auto-connect, or click `Rescan`.
@@ -60,7 +64,7 @@ The exact `/dev/cu.usbserial-...` name may differ by USB adapter.
 
 ## Windows Install
 
-1. Copy `ETC-Linkam-T95-PE.exe` to a local folder.
+1. Copy `ETC-Linkam-T95-FTIR600.exe` to a local folder.
 2. If Windows shows SmartScreen, choose `More info` then `Run anyway`.
 3. If the file is blocked, right-click the `.exe`, open `Properties`, and choose `Unblock` if the checkbox appears.
 4. Launch the app and wait for auto-connect, or click `Rescan`.
@@ -126,7 +130,7 @@ This usually means Gatekeeper quarantine is still present on an internal,
 non-notarized build. Run:
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/ETC-Linkam-T95-PE.app
+xattr -dr com.apple.quarantine /Applications/ETC-Linkam-T95-FTIR600.app
 ```
 
 Then control-click the app and choose `Open`.
@@ -151,14 +155,20 @@ python3 -m py_compile linkam_t95_gui.py linkam_t95_rs232.py
 4. Verify the DMG:
 
 ```bash
-hdiutil verify dist/ETC-Linkam-T95-PE-macOS-arm64.dmg
+hdiutil verify dist/ETC-Linkam-T95-FTIR600-macOS-arm64.dmg
 ```
 
-5. Test connection to the real T95/FTIR600 setup.
-6. Record which computer, OS, USB adapter, and serial port were tested.
-7. Upload source to GitHub.
-8. Upload `.dmg` and `.exe` files as GitHub Release assets.
-9. Send users the release link plus this guide.
+5. On Windows, rebuild the EXE on a Windows computer:
+
+```powershell
+.\build_windows_exe.ps1
+```
+
+6. Test connection to the real T95/FTIR600 setup on each operating system being released.
+7. Record which computer, OS, USB adapter, serial port, and package file were tested.
+8. Upload source to GitHub.
+9. Upload verified `.dmg` and freshly rebuilt `.exe` files as GitHub Release assets.
+10. Send users the release link plus this guide.
 
 ## Suggested GitHub Release Notes
 
@@ -175,7 +185,7 @@ Internal ETC Lab build for Linkam T95 / FTIR600.
 
 Includes:
 - macOS Apple Silicon DMG
-- Windows EXE
+- Windows EXE if rebuilt on Windows from this source
 - FTIR600 limits: -195..600 C, heating up to 150 C/min, cooling up to 100 C/min
 - Auto-scan for USB-RS232 Linkam controller at 19200 baud
 

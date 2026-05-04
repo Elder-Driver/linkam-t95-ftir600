@@ -26,7 +26,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='ETC-Linkam-T95-PE',
+    name='ETC-Linkam-T95-FTIR600',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

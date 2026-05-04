@@ -31,7 +31,8 @@ From this project folder:
 git init
 git add .gitignore README.md LAB_DISTRIBUTION.md GITHUB_UPLOAD.md requirements.txt \
   linkam_t95_gui.py linkam_t95_rs232.py start_linkam_gui.bat \
-  ETC-Linkam-T95-PE.spec ETC-Linkam-T95-PE-macos.spec build_macos_dmg.sh \
+  ETC-Linkam-T95-FTIR600-windows.spec ETC-Linkam-T95-FTIR600-macos.spec \
+  build_macos_dmg.sh build_windows_exe.ps1 \
   etc_lab_icon.ico etc_lab_icon.icns etc_lab_logo_display.png \
   Flush-ETC-Lab-Logo-Transparent-Background-1024x242.png \
   "T95 Linkam Temperature Controller, hasbw5, hasgksspp07eh2a.html" \
@@ -46,10 +47,15 @@ After building the current packages:
 
 ```bash
 gh release create v2026.05.04-ftir600 \
-  dist/ETC-Linkam-T95-PE-macOS-arm64.dmg \
-  dist/ETC-Linkam-T95-PE.exe \
+  dist/ETC-Linkam-T95-FTIR600-macOS-arm64.dmg \
   --title "Internal FTIR600 build 2026-05-04" \
   --notes-file LAB_DISTRIBUTION.md
+```
+
+Add the Windows EXE only after rebuilding it on Windows from the current source:
+
+```bash
+gh release upload v2026.05.04-ftir600 dist/ETC-Linkam-T95-FTIR600.exe
 ```
 
 Do not commit `dist/`, `build/`, `.venv-macos-build/`, generated `.csv` logs,

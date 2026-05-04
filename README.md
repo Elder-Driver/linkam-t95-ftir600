@@ -7,7 +7,7 @@ Small Windows/Python controller for a Linkam T95 controller with an FTIR600 stag
 Run the packaged app:
 
 ```text
-dist\ETC-Linkam-T95-PE.exe
+dist\ETC-Linkam-T95-FTIR600.exe
 ```
 
 Or, for development, double-click:
@@ -27,19 +27,25 @@ cd "C:\Users\tervo-ad\Documents\New project 2"; python .\linkam_t95_gui.py
 The current EXE was built with PyInstaller:
 
 ```powershell
-python -m PyInstaller --noconfirm --clean --onefile --windowed --name "ETC-Linkam-T95-PE" --add-data "Flush-ETC-Lab-Logo-Transparent-Background-1024x242.png;." linkam_t95_gui.py
+python -m PyInstaller --noconfirm --clean --onefile --windowed --name "ETC-Linkam-T95-FTIR600" --add-data "Flush-ETC-Lab-Logo-Transparent-Background-1024x242.png;." linkam_t95_gui.py
 ```
 
 The checked-in spec file also includes the app icon and the high-quality resized GUI logo:
 
 ```powershell
-python -m PyInstaller --noconfirm --clean ETC-Linkam-T95-PE.spec
+python -m PyInstaller --noconfirm --clean ETC-Linkam-T95-FTIR600-windows.spec
 ```
 
 The output file is:
 
 ```text
-dist\ETC-Linkam-T95-PE.exe
+dist\ETC-Linkam-T95-FTIR600.exe
+```
+
+Or run the Windows helper script from PowerShell:
+
+```powershell
+.\build_windows_exe.ps1
 ```
 
 ## Build The macOS App And DMG
@@ -59,13 +65,13 @@ The script creates a local build virtual environment, installs PyInstaller,
 builds:
 
 ```text
-dist/ETC-Linkam-T95-PE.app
+dist/ETC-Linkam-T95-FTIR600.app
 ```
 
 and packages:
 
 ```text
-dist/ETC-Linkam-T95-PE-macOS-<arch>.dmg
+dist/ETC-Linkam-T95-FTIR600-macOS-<arch>.dmg
 ```
 
 The `<arch>` value is usually `arm64` on Apple Silicon Macs. Build on an Intel
@@ -82,7 +88,7 @@ the app and choosing `Open` the first time. If macOS still blocks a copied DMG
 or app, remove the quarantine flag:
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/ETC-Linkam-T95-PE.app
+xattr -dr com.apple.quarantine /Applications/ETC-Linkam-T95-FTIR600.app
 ```
 
 For normal double-click installation with no scary warning on other Macs, sign
@@ -257,8 +263,10 @@ Example:
 - `linkam_t95_gui.py`: GUI controller with logo, live plot, auto-connect, hold timer, and CSV logging.
 - `linkam_t95_rs232.py`: serial communication helper and command-line test tool.
 - `start_linkam_gui.bat`: double-click launcher.
-- `ETC-Linkam-T95-PE-macos.spec`: PyInstaller macOS `.app` bundle configuration.
+- `ETC-Linkam-T95-FTIR600-windows.spec`: PyInstaller Windows executable configuration.
+- `ETC-Linkam-T95-FTIR600-macos.spec`: PyInstaller macOS `.app` bundle configuration.
 - `build_macos_dmg.sh`: macOS build script that creates `.app` and `.dmg` outputs.
+- `build_windows_exe.ps1`: Windows build script that creates the `.exe` output.
 - `Flush-ETC-Lab-Logo-Transparent-Background-1024x242.png`: ETC Lab logo shown in the GUI header.
 - `etc_lab_logo_display.png`: pre-resized high-quality GUI logo to avoid blurry runtime scaling.
 - `etc_lab_icon.ico`: Windows executable and window icon generated from the ETC Lab logo.

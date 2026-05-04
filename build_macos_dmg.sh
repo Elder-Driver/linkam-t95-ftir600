@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-APP_NAME="ETC-Linkam-T95-PE"
+APP_NAME="ETC-Linkam-T95-FTIR600"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 VENV_DIR="${VENV_DIR:-${SCRIPT_DIR}/.venv-macos-build}"
 PYTHON_BIN="${PYTHON_BIN:-python3}"
@@ -39,7 +39,7 @@ if [[ ! -f etc_lab_icon.icns ]]; then
     /usr/bin/iconutil -c icns "$ICONSET" -o etc_lab_icon.icns
 fi
 
-"${VENV_DIR}/bin/python" -m PyInstaller --noconfirm --clean ETC-Linkam-T95-PE-macos.spec
+"${VENV_DIR}/bin/python" -m PyInstaller --noconfirm --clean ETC-Linkam-T95-FTIR600-macos.spec
 
 APP_BUNDLE="dist/${APP_NAME}.app"
 if [[ ! -d "$APP_BUNDLE" ]]; then
