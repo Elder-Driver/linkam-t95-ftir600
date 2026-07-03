@@ -2,6 +2,11 @@
 
 Small Windows/Python controller for a Linkam T95 controller with an FTIR600 stage over RS232.
 
+This repository also contains a static Web Serial controller in `web/`. The web
+version is intended for desktop Chrome/Edge and can be hosted on Cloudflare
+Pages; see `web/README.md`. The Python desktop app remains the operational
+fallback until browser control has been validated on the real stage.
+
 ## Quick Start
 
 Run the packaged app:

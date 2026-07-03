@@ -1,4 +1,10 @@
 .DS_Store
+.codex-log/
+.wrangler/
+.dev.vars*
+.env
+.env.*
+!.env.example
 __pycache__/
 *.py[cod]
 
@@ -15,4 +21,3 @@ dist/
 # Packaged binaries should be uploaded as GitHub Release assets, not committed.
 *.exe
 *.dmg
-

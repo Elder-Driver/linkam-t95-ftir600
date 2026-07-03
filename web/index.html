@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f4c5c" />
+    <meta
+      name="description"
+      content="ETC Lab browser controller for the Linkam T95 and FTIR600 temperature stage."
+    />
+    <title>ETC Lab · Linkam T95 / FTIR600</title>
+    <link rel="icon" href="assets/etc-lab-logo.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <img src="assets/etc-lab-logo.png" alt="ETC Lab" width="171" height="40" />
+          <div class="brand-copy">
+            <p class="eyebrow">Temperature stage control</p>
+            <h1>Linkam T95 <span>/ FTIR600</span></h1>
+          </div>
+        </div>
+
+        <div class="connection-actions">
+          <p id="connectionStatus" class="status-badge status-offline" role="status">Disconnected</p>
+          <button id="connectButton" class="button button-primary" type="button">Connect device</button>
+          <button id="disconnectButton" class="button button-secondary" type="button" disabled>Disconnect</button>
+        </div>
+      </header>
+
+      <section id="browserNotice" class="notice notice-warning" hidden>
+        <div>
+          <strong>Serial access is unavailable in this browser.</strong>
+          <span>Open this page in desktop Chrome or Edge, or use Demo mode to preview it.</span>
+        </div>
+        <button id="noticeDemoButton" class="button button-secondary" type="button">Open demo</button>
+      </section>
+
+      <section id="messageBar" class="notice" role="alert" hidden>
+        <span id="messageText"></span>
+        <button id="dismissMessage" class="text-button" type="button">Dismiss</button>
+      </section>
+
+      <section class="overview-grid" aria-label="Current controller state">
+        <article class="temperature-card panel">
+          <div>
+            <p class="section-label">Current temperature</p>
+            <p id="currentTemperature" class="temperature-value">--.-<span>°C</span></p>
+          </div>
+          <div class="phase-block">
+            <p id="phaseText" class="phase-text">Connect a controller to begin</p>
+            <p id="holdRemaining" class="hold-text" aria-live="polite"></p>
+          </div>
+        </article>
+
+        <article class="limits-card panel">
+          <p class="section-label">FTIR600 operating envelope</p>
+          <dl class="limits-grid">
+            <div><dt>Target</dt><dd>−195 to 600 °C</dd></div>
+            <div><dt>Heating</dt><dd>0.1 to 150 °C/min</dd></div>
+            <div><dt>Cooling</dt><dd>0.1 to 100 °C/min</dd></div>
+            <div><dt>Hold tolerance</dt><dd>±0.5 °C</dd></div>
+          </dl>
+        </article>
+      </section>
+
+      <section class="panel chart-panel">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">Live temperature</p>
+            <h2>Last 15 minutes</h2>
+          </div>
+          <div class="chart-legend" aria-label="Chart legend">
+            <span class="legend-temperature">Temperature</span>
+            <span class="legend-target">Target</span>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="temperatureChart" aria-label="Temperature history chart"></canvas>
+          <p id="chartEmpty" class="chart-empty">Waiting for temperature data</p>
+        </div>
+      </section>
+
+      <section class="workspace-grid">
+        <form id="programForm" class="panel program-panel" novalidate>
+          <div class="section-heading">
+            <div>
+              <p class="section-label">Temperature program</p>
+              <h2>Ramp and hold</h2>
+            </div>
+            <p id="modeLabel" class="mode-label">Hardware mode</p>
+          </div>
+
+          <div class="field-grid">
+            <label>
+              <span>Target temperature</span>
+              <span class="input-with-unit">
+                <input id="targetInput" name="target" type="number" value="25.0" min="-195" max="600" step="0.1" required />
+                <span>°C</span>
+              </span>
+            </label>
+            <label>
+              <span>Rate</span>
+              <span class="input-with-unit">
+                <input id="rateInput" name="rate" type="number" value="1.0" min="0.1" max="150" step="0.1" required />
+                <span>°C/min</span>
+              </span>
+            </label>
+            <label>
+              <span>Hold time</span>
+              <span class="input-with-unit">
+                <input id="holdInput" name="hold" type="number" value="1.0" min="0" max="9999" step="0.1" required />
+                <span>min</span>
+              </span>
+            </label>
+          </div>
+
+          <p id="validationMessage" class="validation-message" aria-live="polite"></p>
+          <div class="program-actions">
+            <button id="startButton" class="button button-start" type="submit" disabled>Start program</button>
+            <button id="stopButton" class="button button-stop" type="button" disabled>Stop</button>
+          </div>
+          <p class="safety-note">
+            Before heating or cooling, verify the stage, sample, window material, purge, water, and LN₂ setup.
+            Always press Stop before closing the tab; a browser or USB disconnect cannot guarantee that the controller stops.
+          </p>
+        </form>
+
+        <section class="panel logging-panel">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">Local logging</p>
+              <h2>CSV readings</h2>
+            </div>
+            <p id="readingCount" class="reading-count">0 readings</p>
+          </div>
+
+          <label class="toggle-row">
+            <input id="loggingToggle" type="checkbox" />
+            <span>
+              <strong>Record temperature</strong>
+              <small>Readings stay in this browser tab until downloaded or cleared.</small>
+            </span>
+          </label>
+
+          <div class="logging-actions">
+            <button id="downloadButton" class="button button-primary" type="button" disabled>Download CSV</button>
+            <button id="clearButton" class="button button-secondary" type="button" disabled>Clear readings</button>
+          </div>
+
+          <div class="compatibility-note">
+            <strong>Browser requirement</strong>
+            <p>Use desktop Chrome or Edge over HTTPS. The browser will ask you to choose the USB‑RS232 adapter.</p>
+          </div>
+          <button id="demoButton" class="text-button demo-link" type="button">Preview with demo data</button>
+        </section>
+      </section>
+
+      <footer>
+        <p>ETC Lab · Local browser-to-serial control · No device data is sent to Cloudflare</p>
+      </footer>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
