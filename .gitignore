@@ -1,5 +1,6 @@
 .DS_Store
 .codex-log/
+.codex-audit/
 .wrangler/
 .dev.vars*
 .env

@@ -29,7 +29,6 @@ const elements = {
   loggingToggle: document.querySelector("#loggingToggle"),
   messageBar: document.querySelector("#messageBar"),
   messageText: document.querySelector("#messageText"),
-  modeLabel: document.querySelector("#modeLabel"),
   noticeDemoButton: document.querySelector("#noticeDemoButton"),
   phaseText: document.querySelector("#phaseText"),
   programForm: document.querySelector("#programForm"),
@@ -170,17 +169,14 @@ function setConnectionState(mode, detail = "") {
   if (mode === "hardware") {
     elements.connectionStatus.classList.add("status-online");
     elements.connectionStatus.textContent = detail || "Device connected · 19200 baud";
-    elements.modeLabel.textContent = "Hardware mode";
     elements.phaseText.textContent = "Ready";
   } else if (mode === "demo") {
     elements.connectionStatus.classList.add("status-demo");
     elements.connectionStatus.textContent = "Demo mode · no commands sent";
-    elements.modeLabel.textContent = "Demo mode";
     elements.phaseText.textContent = "Simulated controller ready";
   } else {
     elements.connectionStatus.classList.add("status-offline");
     elements.connectionStatus.textContent = "Disconnected";
-    elements.modeLabel.textContent = "Hardware mode";
     elements.phaseText.textContent = "Connect a controller to begin";
     elements.currentTemperature.innerHTML = "--.-<span>°C</span>";
     state.currentTemperature = null;

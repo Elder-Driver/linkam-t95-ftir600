@@ -43,9 +43,9 @@ button {
 }
 
 .app-shell {
-  width: min(1240px, calc(100% - 40px));
+  width: min(1440px, calc(100% - 40px));
   margin: 0 auto;
-  padding: 28px 0 24px;
+  padding: 18px 0 20px;
 }
 
 .topbar {
@@ -53,7 +53,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 32px;
-  margin-bottom: 22px;
+  margin-bottom: 14px;
 }
 
 .brand,
@@ -245,32 +245,36 @@ input:focus-visible {
   box-shadow: var(--shadow);
 }
 
-.overview-grid {
+.control-layout {
   display: grid;
-  grid-template-columns: 1.45fr 1fr;
-  gap: 18px;
-  margin-bottom: 18px;
+  grid-template-columns: minmax(0, 1.08fr) minmax(390px, 0.92fr);
+  overflow: hidden;
+  margin-bottom: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px 14px 0 0;
+  background: var(--panel);
+  box-shadow: var(--shadow);
 }
 
-.temperature-card,
-.limits-card {
-  min-height: 148px;
-  padding: 23px 25px;
+.monitoring-column {
+  min-width: 0;
+  padding: 26px 30px 24px;
+  border-right: 1px solid var(--line);
 }
 
 .temperature-card {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 24px;
-  background:
-    linear-gradient(120deg, rgba(15, 76, 92, 0.055), transparent 60%),
-    var(--panel);
+  min-height: 108px;
+  padding: 0 0 24px;
+  border-bottom: 1px solid var(--line);
 }
 
 .temperature-value {
   margin: 0;
-  font-size: clamp(3.2rem, 7vw, 5.15rem);
+  font-size: clamp(2.6rem, 4vw, 3.7rem);
   font-variant-numeric: tabular-nums;
   font-weight: 760;
   letter-spacing: -0.065em;
@@ -305,31 +309,8 @@ input:focus-visible {
   font-weight: 700;
 }
 
-.limits-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px 22px;
-  margin: 21px 0 0;
-}
-
-.limits-grid div {
-  min-width: 0;
-}
-
-.limits-grid dt {
-  color: var(--ink-soft);
-  font-size: 0.76rem;
-  font-weight: 680;
-}
-
-.limits-grid dd {
-  margin: 3px 0 0;
-  font-size: 0.94rem;
-  font-weight: 740;
-}
-
 .chart-panel {
-  padding: 21px 24px 19px;
+  padding-top: 24px;
 }
 
 .section-heading {
@@ -361,8 +342,8 @@ input:focus-visible {
 
 .chart-wrap {
   position: relative;
-  height: 292px;
-  margin-top: 18px;
+  height: 270px;
+  margin-top: 12px;
 }
 
 #temperatureChart {
@@ -379,23 +360,20 @@ input:focus-visible {
   transform: translate(-50%, -50%);
 }
 
-.workspace-grid {
-  display: grid;
-  grid-template-columns: 1.35fr 0.8fr;
-  gap: 18px;
-  margin-top: 18px;
-}
-
-.program-panel,
-.logging-panel {
-  padding: 23px 24px;
+.program-panel {
+  min-width: 0;
+  padding: 28px 30px;
 }
 
 .field-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
-  margin-top: 24px;
+  margin-top: 16px;
+}
+
+.field-grid label:last-child {
+  grid-column: 1;
 }
 
 .field-grid label > span:first-child {
@@ -423,7 +401,7 @@ input:focus-visible {
   min-width: 0;
   width: 100%;
   border: 0;
-  padding: 12px 4px 12px 12px;
+  padding: 10px 4px 10px 12px;
   background: transparent;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
@@ -451,8 +429,17 @@ input:focus-visible {
   gap: 10px;
 }
 
+.program-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.program-actions .button {
+  min-height: 48px;
+}
+
 .safety-note {
-  margin: 15px 0 0;
+  margin: 17px 0 0;
   border-top: 1px solid var(--line);
   padding-top: 13px;
   color: var(--ink-soft);
@@ -460,11 +447,30 @@ input:focus-visible {
   line-height: 1.5;
 }
 
+.logging-panel {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-height: 74px;
+  margin-bottom: 0;
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  padding: 13px 24px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.logging-panel > .section-label {
+  margin: 0;
+  white-space: nowrap;
+}
+
 .toggle-row {
   display: flex;
-  align-items: flex-start;
-  gap: 11px;
-  margin: 24px 0 21px;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
   cursor: pointer;
 }
 
@@ -476,39 +482,24 @@ input:focus-visible {
 }
 
 .toggle-row span {
-  display: grid;
-  gap: 4px;
+  display: block;
 }
 
 .toggle-row small {
+  display: block;
   color: var(--ink-soft);
   line-height: 1.4;
 }
 
-.logging-actions .button {
-  flex: 1;
-}
-
-.compatibility-note {
-  margin-top: 22px;
-  border-top: 1px solid var(--line);
-  padding-top: 17px;
-  color: var(--ink-soft);
-  font-size: 0.78rem;
-  line-height: 1.45;
-}
-
-.compatibility-note strong {
-  color: var(--ink);
-}
-
-.compatibility-note p {
-  margin: 5px 0 0;
+.logging-actions {
+  display: flex;
+  margin-left: auto;
 }
 
 .demo-link {
-  margin-top: 12px;
+  margin-left: 2px;
   font-size: 0.82rem;
+  white-space: nowrap;
 }
 
 footer {
@@ -540,9 +531,17 @@ footer p {
     justify-content: flex-start;
   }
 
-  .overview-grid,
-  .workspace-grid {
+  .control-layout {
     grid-template-columns: 1fr;
+  }
+
+  .monitoring-column {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .logging-panel {
+    flex-wrap: wrap;
   }
 
   .phase-block {
@@ -596,16 +595,17 @@ footer p {
     grid-template-columns: 1fr;
   }
 
-  .chart-panel,
-  .program-panel,
-  .logging-panel,
-  .temperature-card,
-  .limits-card {
+  .monitoring-column,
+  .program-panel {
     padding: 19px;
   }
 
+  .logging-panel {
+    padding: 15px 19px;
+  }
+
   .chart-wrap {
-    height: 245px;
+    height: 220px;
   }
 
   .chart-legend {

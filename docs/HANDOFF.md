@@ -1,6 +1,6 @@
 # Project handoff
 
-Last updated: 2026-07-02
+Last updated: 2026-07-30
 
 ## Current objective
 
@@ -44,6 +44,20 @@ for Cloudflare Pages without disrupting the existing Python desktop builds.
   validation, disconnect state, logging, and clear controls were exercised.
 - 2026-07-02: responsive check passed at `390 × 844`; overview and workspace
   panels stack correctly and the page has no horizontal overflow.
+- 2026-07-30: compact-layout check passed at `1280 × 720` and `390 × 844`.
+  The non-actionable operating-envelope card was removed, the current-temperature
+  display and chart were reduced, the program workspace begins higher on the
+  desktop screen, and neither viewport had horizontal overflow or console errors.
+- 2026-07-30: macOS detected `/dev/cu.usbserial-FTEKNV8S`; the Python helper
+  opened it at `19200 8N1` and issued one read-only `T` status query, receiving
+  a valid T95-style packet with temperature `26.3 °C`. This is not a browser
+  Web Serial validation and did not send a program, rate, target, or Start command.
+- 2026-07-30: redesigned the Web Serial UI as a two-column workbench: live
+  temperature and history on the left, compact ramp-and-hold controls on the
+  right, and logging in a bottom utility row. Browser checks passed at
+  `1440 × 1024` and `390 × 844` with no horizontal overflow. Demo mode showed
+  temperature data, a chart, and enabled Start/Stop with no console errors;
+  it sends no serial commands. The visual QA record is in `design-qa.md`.
 - Browser automation could not capture the Blob download event even though the
   Download button became enabled and produced no console error. Manually verify
   the downloaded CSV file in Chrome/Edge before treating logging as validated.
@@ -77,5 +91,5 @@ docs/HANDOFF.md with decisions, test results, and unfinished work before handoff
 
 1. Manually inspect one downloaded Demo CSV in desktop Chrome/Edge.
 2. Test the Web Serial workflow on the real controller.
-3. Connect the GitHub repository to Cloudflare Pages with output directory
-   `web`, or perform a Direct Upload after hardware validation.
+3. Deploy the latest committed `codex/web-controller` branch to Cloudflare Pages
+   with output directory `web`, or perform a Direct Upload after hardware validation.

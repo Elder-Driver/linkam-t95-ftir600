@@ -10,7 +10,7 @@
     />
     <title>ETC Lab · Linkam T95 / FTIR600</title>
     <link rel="icon" href="assets/etc-lab-logo.png" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=20260730-workbench2" />
   </head>
   <body>
     <main class="app-shell">
@@ -43,8 +43,9 @@
         <button id="dismissMessage" class="text-button" type="button">Dismiss</button>
       </section>
 
-      <section class="overview-grid" aria-label="Current controller state">
-        <article class="temperature-card panel">
+      <section class="control-layout" aria-label="Temperature control workspace">
+        <section class="monitoring-column" aria-label="Live temperature">
+          <article class="temperature-card">
           <div>
             <p class="section-label">Current temperature</p>
             <p id="currentTemperature" class="temperature-value">--.-<span>°C</span></p>
@@ -53,44 +54,32 @@
             <p id="phaseText" class="phase-text">Connect a controller to begin</p>
             <p id="holdRemaining" class="hold-text" aria-live="polite"></p>
           </div>
-        </article>
+          </article>
 
-        <article class="limits-card panel">
-          <p class="section-label">FTIR600 operating envelope</p>
-          <dl class="limits-grid">
-            <div><dt>Target</dt><dd>−195 to 600 °C</dd></div>
-            <div><dt>Heating</dt><dd>0.1 to 150 °C/min</dd></div>
-            <div><dt>Cooling</dt><dd>0.1 to 100 °C/min</dd></div>
-            <div><dt>Hold tolerance</dt><dd>±0.5 °C</dd></div>
-          </dl>
-        </article>
-      </section>
+          <section class="chart-panel">
+            <div class="section-heading">
+              <div>
+                <p class="section-label">Temperature history</p>
+                <h2>Last 15 minutes</h2>
+              </div>
+              <div class="chart-legend" aria-label="Chart legend">
+                <span class="legend-temperature">Temperature</span>
+                <span class="legend-target">Target</span>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="temperatureChart" aria-label="Temperature history chart"></canvas>
+              <p id="chartEmpty" class="chart-empty">Waiting for temperature data</p>
+            </div>
+          </section>
+        </section>
 
-      <section class="panel chart-panel">
-        <div class="section-heading">
-          <div>
-            <p class="section-label">Live temperature</p>
-            <h2>Last 15 minutes</h2>
-          </div>
-          <div class="chart-legend" aria-label="Chart legend">
-            <span class="legend-temperature">Temperature</span>
-            <span class="legend-target">Target</span>
-          </div>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="temperatureChart" aria-label="Temperature history chart"></canvas>
-          <p id="chartEmpty" class="chart-empty">Waiting for temperature data</p>
-        </div>
-      </section>
-
-      <section class="workspace-grid">
-        <form id="programForm" class="panel program-panel" novalidate>
+        <form id="programForm" class="program-panel" novalidate>
           <div class="section-heading">
             <div>
               <p class="section-label">Temperature program</p>
               <h2>Ramp and hold</h2>
             </div>
-            <p id="modeLabel" class="mode-label">Hardware mode</p>
           </div>
 
           <div class="field-grid">
@@ -127,35 +116,24 @@
             Always press Stop before closing the tab; a browser or USB disconnect cannot guarantee that the controller stops.
           </p>
         </form>
+      </section>
 
-        <section class="panel logging-panel">
-          <div class="section-heading">
-            <div>
-              <p class="section-label">Local logging</p>
-              <h2>CSV readings</h2>
-            </div>
-            <p id="readingCount" class="reading-count">0 readings</p>
-          </div>
+      <section class="logging-panel" aria-label="Local logging">
+        <p class="section-label">Local logging</p>
+        <label class="toggle-row">
+          <input id="loggingToggle" type="checkbox" />
+          <span>
+            <strong>Record temperature</strong>
+            <small>Readings stay in this browser tab until downloaded or cleared.</small>
+          </span>
+        </label>
+        <p id="readingCount" class="reading-count">0 readings</p>
 
-          <label class="toggle-row">
-            <input id="loggingToggle" type="checkbox" />
-            <span>
-              <strong>Record temperature</strong>
-              <small>Readings stay in this browser tab until downloaded or cleared.</small>
-            </span>
-          </label>
-
-          <div class="logging-actions">
-            <button id="downloadButton" class="button button-primary" type="button" disabled>Download CSV</button>
-            <button id="clearButton" class="button button-secondary" type="button" disabled>Clear readings</button>
-          </div>
-
-          <div class="compatibility-note">
-            <strong>Browser requirement</strong>
-            <p>Use desktop Chrome or Edge over HTTPS. The browser will ask you to choose the USB‑RS232 adapter.</p>
-          </div>
-          <button id="demoButton" class="text-button demo-link" type="button">Preview with demo data</button>
-        </section>
+        <div class="logging-actions">
+          <button id="downloadButton" class="button button-secondary" type="button" disabled>Download CSV</button>
+          <button id="clearButton" class="button button-secondary" type="button" disabled>Clear readings</button>
+        </div>
+        <button id="demoButton" class="text-button demo-link" type="button">Preview demo</button>
       </section>
 
       <footer>
@@ -163,6 +141,6 @@
       </footer>
     </main>
 
-    <script type="module" src="app.js"></script>
+    <script type="module" src="app.js?v=20260730-workbench"></script>
   </body>
 </html>
