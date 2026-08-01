@@ -1,6 +1,12 @@
-# ETC Lab Linkam T95 / FTIR600 RS232 Controller
+# ETC Lab Linkam T95 / FTIR600 Controller
 
-Small Windows/Python controller for a Linkam T95 controller with an FTIR600 stage over RS232.
+Temperature controller for a Linkam T95 controller with an FTIR600 stage over
+RS232. This project keeps three operator-facing versions aligned in one
+repository:
+
+- Windows desktop app
+- macOS desktop app
+- Web Serial version hosted at <https://linkam.aaa.codes/>
 
 This repository also contains a static Web Serial controller in `web/`. The web
 version is intended for desktop Chrome/Edge and can be hosted on Cloudflare
