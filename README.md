@@ -1,12 +1,41 @@
 # ETC Lab Linkam T95 / FTIR600 Controller
 
-Temperature controller for a Linkam T95 controller with an FTIR600 stage over
-RS232. This project keeps three operator-facing versions aligned in one
-repository:
+This is the ETC Lab controller for the Linkam T95 / FTIR600 temperature stage.
+There are three ways to use it:
+
+## Use The Web Version
+
+Open this link in desktop Chrome or Edge:
+
+<https://linkam.aaa.codes/>
+
+Click `Connect device`, choose the USB-RS232 serial adapter, then use Start and
+Stop in the page. The web page connects to the instrument from your own browser;
+instrument data is not sent to Cloudflare.
+
+## Download The Desktop App
+
+Go to the GitHub Releases page:
+
+<https://github.com/Elder-Driver/etc-linkam-t95-ftir600/releases/latest>
+
+Download the file for your computer:
+
+- Windows: download the `.exe` file.
+- Mac: download the `.dmg` file.
+
+Current release files:
+
+- Windows EXE: `ETC-Linkam-T95-PE.exe`
+- Mac DMG: `ETC-Linkam-T95-FTIR600-macOS-arm64.dmg`
+
+## What Is In This Repository
+
+This repository keeps three operator-facing versions aligned in one place:
 
 - Windows desktop app
 - macOS desktop app
-- Web Serial version hosted at <https://linkam.aaa.codes/>
+- Web Serial version
 
 This repository also contains a static Web Serial controller in `web/`. The web
 version is intended for desktop Chrome/Edge and can be hosted on Cloudflare
