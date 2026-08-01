@@ -64,6 +64,11 @@ for Cloudflare Pages without disrupting the existing Python desktop builds.
   controller and serves the current static Web Serial UI. Cloudflare still
   serves static files only; serial traffic remains local to the operator's
   browser.
+- 2026-08-01: added public-release safety and open-source documents:
+  `LICENSE`, `DISCLAIMER.md`, `NOTICE.md`, `SECURITY.md`,
+  `CONTRIBUTING.md`, and GitHub issue templates for normal bugs and
+  safety-sensitive reports. README files now point users to the safety,
+  trademark/non-affiliation, warranty, and reporting guidance.
 - Browser automation could not capture the Blob download event even though the
   Download button became enabled and produced no console error. Manually verify
   the downloaded CSV file in Chrome/Edge before treating logging as validated.

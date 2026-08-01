@@ -3,6 +3,17 @@
 This is the ETC Lab controller for the Linkam T95 / FTIR600 temperature stage.
 There are three ways to use it:
 
+## Safety First
+
+This is an independent ETC Lab tool, not official Linkam software. It controls
+real heating/cooling equipment. Use it only if you understand the instrument,
+sample, window material, purge, cooling water, LN2 setup, and local lab safety
+procedure.
+
+The software is provided as-is, without warranty. Read
+[`DISCLAIMER.md`](DISCLAIMER.md), [`NOTICE.md`](NOTICE.md), and
+[`SECURITY.md`](SECURITY.md) before using or modifying it.
+
 ## Use The Web Version
 
 Open this link in desktop Chrome or Edge:
@@ -41,6 +52,10 @@ This repository also contains a static Web Serial controller in `web/`. The web
 version is intended for desktop Chrome/Edge and can be hosted on Cloudflare
 Pages; see `web/README.md`. The Python desktop app remains the operational
 fallback until browser control has been validated on the real stage.
+
+## License
+
+The source code is released under the MIT License. See [`LICENSE`](LICENSE).
 
 ## Quick Start
 

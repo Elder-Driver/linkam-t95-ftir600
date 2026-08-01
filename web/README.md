@@ -4,6 +4,20 @@ Static browser controller for the Linkam T95 / FTIR600. Cloudflare Pages only
 serves these files; the browser communicates directly with the local USB-RS232
 adapter through the Web Serial API.
 
+## Safety and scope
+
+This is an independent ETC Lab tool, not official Linkam software. It controls
+real heating/cooling equipment through the operator's browser. Use it only if
+you understand the instrument, sample, window material, purge, cooling water,
+LN2 setup, and local lab safety procedure.
+
+The page is static and hosted at <https://linkam.aaa.codes/>. Serial
+communication stays local between the browser and the USB-RS232 adapter; this
+project does not intentionally send instrument serial data to Cloudflare.
+
+Read the repository-level `DISCLAIMER.md`, `NOTICE.md`, and `SECURITY.md`
+before operating or modifying this interface.
+
 ## Browser requirements
 
 - Desktop Chrome or Edge with Web Serial support.
