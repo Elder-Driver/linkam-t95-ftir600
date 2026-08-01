@@ -35,4 +35,4 @@ Check any that apply:
 Do not post private credentials, unpublished experimental data, personal
 information, or sensitive laboratory details. If the report contains sensitive
 information, provide only a minimal public summary and contact the maintainer
-through the appropriate ETC Lab channel.
+through an appropriate private channel.

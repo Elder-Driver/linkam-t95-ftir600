@@ -8,13 +8,13 @@ on a Windows computer.
 Private repo:
 
 ```text
-https://github.com/Elder-Driver/etc-linkam-t95-ftir600
+https://github.com/Elder-Driver/linkam-t95-ftir600
 ```
 
 Current release:
 
 ```text
-https://github.com/Elder-Driver/etc-linkam-t95-ftir600/releases/tag/v2026.05.04-ftir600
+https://github.com/Elder-Driver/linkam-t95-ftir600/releases/tag/v2026.05.04-ftir600
 ```
 
 Current release assets:
@@ -56,8 +56,8 @@ gh auth login
 Clone the repo:
 
 ```powershell
-git clone https://github.com/Elder-Driver/etc-linkam-t95-ftir600.git
-cd etc-linkam-t95-ftir600
+git clone https://github.com/Elder-Driver/linkam-t95-ftir600.git
+cd linkam-t95-ftir600
 ```
 
 Build the EXE:
@@ -119,14 +119,14 @@ are confirmed.
 After rebuilding and testing:
 
 ```powershell
-gh release upload v2026.05.04-ftir600 .\dist\ETC-Linkam-T95-FTIR600.exe --repo Elder-Driver/etc-linkam-t95-ftir600
+gh release upload v2026.05.04-ftir600 .\dist\ETC-Linkam-T95-FTIR600.exe --repo Elder-Driver/linkam-t95-ftir600
 ```
 
 Optional: delete the temporary legacy EXE from the release after the new EXE is
 uploaded and confirmed:
 
 ```powershell
-gh release delete-asset v2026.05.04-ftir600 ETC-Linkam-T95-PE.exe --repo Elder-Driver/etc-linkam-t95-ftir600 --yes
+gh release delete-asset v2026.05.04-ftir600 ETC-Linkam-T95-PE.exe --repo Elder-Driver/linkam-t95-ftir600 --yes
 ```
 
 ## Files That Matter

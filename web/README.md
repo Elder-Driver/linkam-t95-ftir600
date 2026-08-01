@@ -6,7 +6,7 @@ adapter through the Web Serial API.
 
 ## Safety and scope
 
-This is an independent ETC Lab tool, not official Linkam software. It controls
+This is an independent tool, not official Linkam software. It controls
 real heating/cooling equipment through the operator's browser. Use it only if
 you understand the instrument, sample, window material, purge, cooling water,
 LN2 setup, and local lab safety procedure.
@@ -50,7 +50,7 @@ Recommended project settings:
 For a one-time Direct Upload with Wrangler:
 
 ```bash
-npx wrangler pages deploy web --project-name etc-linkam-t95
+npx wrangler pages deploy web --project-name linkam-t95
 ```
 
 Do not configure a Worker or serial proxy. Serial access must stay in the local

@@ -2,9 +2,9 @@
 
 ## Independent project
 
-This repository is maintained as an ETC Lab tool. It is not an official Linkam
-software package and is not affiliated with, endorsed by, certified by, or
-supported by Linkam Scientific Instruments.
+This repository is maintained as an independent controller tool. It is not an
+official Linkam software package and is not affiliated with, endorsed by,
+certified by, or supported by Linkam Scientific Instruments.
 
 ## Names and trademarks
 

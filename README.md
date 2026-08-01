@@ -1,11 +1,11 @@
-# ETC Lab Linkam T95 / FTIR600 Controller
+# Linkam T95 / FTIR600 Controller
 
-This is the ETC Lab controller for the Linkam T95 / FTIR600 temperature stage.
+This is a controller for the Linkam T95 / FTIR600 temperature stage.
 There are three ways to use it:
 
 ## Safety First
 
-This is an independent ETC Lab tool, not official Linkam software. It controls
+This is an independent tool, not official Linkam software. It controls
 real heating/cooling equipment. Use it only if you understand the instrument,
 sample, window material, purge, cooling water, LN2 setup, and local lab safety
 procedure.
@@ -28,17 +28,12 @@ instrument data is not sent to Cloudflare.
 
 Go to the GitHub Releases page:
 
-<https://github.com/Elder-Driver/etc-linkam-t95-ftir600/releases/latest>
+<https://github.com/Elder-Driver/linkam-t95-ftir600/releases/latest>
 
 Download the file for your computer:
 
 - Windows: download the `.exe` file.
 - Mac: download the `.dmg` file.
-
-Current release files:
-
-- Windows EXE: `ETC-Linkam-T95-PE.exe`
-- Mac DMG: `ETC-Linkam-T95-FTIR600-macOS-arm64.dmg`
 
 ## What Is In This Repository
 
@@ -113,7 +108,7 @@ Windows build into a macOS app.
 From Terminal:
 
 ```bash
-cd "/Users/yuting/Library/CloudStorage/OneDrive-UW-Madison/ETC Lab Shared/Equipment/High-Temperature Stage/linkam T95"
+cd "/path/to/linkam-t95-ftir600"
 chmod +x ./build_macos_dmg.sh
 ./build_macos_dmg.sh
 ```
@@ -325,8 +320,8 @@ Example:
 - `build_macos_dmg.sh`: macOS build script that creates `.app` and `.dmg` outputs.
 - `build_windows_exe.ps1`: Windows build script that creates the `.exe` output.
 - `WINDOWS_HANDOFF.md`: exact handoff steps for rebuilding and uploading the Windows EXE.
-- `Flush-ETC-Lab-Logo-Transparent-Background-1024x242.png`: ETC Lab logo shown in the GUI header.
+- `Flush-ETC-Lab-Logo-Transparent-Background-1024x242.png`: bundled logo shown in the GUI header.
 - `etc_lab_logo_display.png`: pre-resized high-quality GUI logo to avoid blurry runtime scaling.
-- `etc_lab_icon.ico`: Windows executable and window icon generated from the ETC Lab logo.
+- `etc_lab_icon.ico`: Windows executable and window icon generated from the bundled logo.
 - `etc_lab_icon.icns`: macOS app icon generated from the Windows icon when building the DMG.
 - `requirements.txt`: Python package dependencies.

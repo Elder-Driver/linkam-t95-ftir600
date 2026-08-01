@@ -1,8 +1,8 @@
 # Disclaimer
 
-This project is an independent ETC Lab tool for controlling Linkam T95 /
-FTIR600 temperature-stage hardware. It is not an official Linkam product and
-is not endorsed, certified, or supported by Linkam Scientific Instruments.
+This project is an independent tool for controlling Linkam T95 / FTIR600
+temperature-stage hardware. It is not an official Linkam product and is not
+endorsed, certified, or supported by Linkam Scientific Instruments.
 
 This software can affect real laboratory heating and cooling equipment. Use it
 only if you understand the controller, stage, sample, window material, purge,

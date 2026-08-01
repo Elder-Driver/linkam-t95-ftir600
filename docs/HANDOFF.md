@@ -59,7 +59,7 @@ for Cloudflare Pages without disrupting the existing Python desktop builds.
   temperature data, a chart, and enabled Start/Stop with no console errors;
   it sends no serial commands. The visual QA record is in `design-qa.md`.
 - 2026-07-31: pushed the workbench redesign to GitHub and changed
-  `Elder-Driver/etc-linkam-t95-ftir600` visibility to public. Confirmed the
+  `Elder-Driver/linkam-t95-ftir600` visibility to public. Confirmed the
   Cloudflare custom hostname `https://linkam.aaa.codes/` resolves to the web
   controller and serves the current static Web Serial UI. Cloudflare still
   serves static files only; serial traffic remains local to the operator's
@@ -69,6 +69,10 @@ for Cloudflare Pages without disrupting the existing Python desktop builds.
   `CONTRIBUTING.md`, and GitHub issue templates for normal bugs and
   safety-sensitive reports. README files now point users to the safety,
   trademark/non-affiliation, warranty, and reporting guidance.
+- 2026-08-01: renamed the public GitHub repository to
+  `Elder-Driver/linkam-t95-ftir600`, updated the local `origin` remote,
+  GitHub description, and public-facing documentation links. Existing
+  software/package names were not renamed.
 - Browser automation could not capture the Blob download event even though the
   Download button became enabled and produced no console error. Manually verify
   the downloaded CSV file in Chrome/Edge before treating logging as validated.

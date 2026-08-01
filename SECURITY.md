@@ -9,12 +9,12 @@ maintained.
 
 Use GitHub Issues for non-sensitive bugs and safety concerns:
 
-https://github.com/Elder-Driver/etc-linkam-t95-ftir600/issues
+https://github.com/Elder-Driver/linkam-t95-ftir600/issues
 
 Do not post private credentials, unpublished experimental data, personal
 information, or sensitive laboratory details in a public issue. If a report
 contains sensitive information, share only a minimal public summary and contact
-the maintainer through the appropriate ETC Lab channel.
+the maintainer through an appropriate private channel.
 
 ## Safety-sensitive reports
 

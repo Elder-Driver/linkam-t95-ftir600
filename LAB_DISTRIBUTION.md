@@ -1,6 +1,6 @@
-# ETC Lab Linkam T95 / FTIR600 Internal Distribution Guide
+# Linkam T95 / FTIR600 Internal Distribution Guide
 
-This guide is for internal ETC Lab users running the Linkam T95 controller with
+This guide is for internal users running the Linkam T95 controller with
 the FTIR600 stage.
 
 ## What To Send Users
@@ -183,7 +183,7 @@ v2026.05.04-ftir600
 Suggested release notes:
 
 ```text
-Internal ETC Lab build for Linkam T95 / FTIR600.
+Internal build for Linkam T95 / FTIR600.
 
 Includes:
 - macOS Apple Silicon DMG

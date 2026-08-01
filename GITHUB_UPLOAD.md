@@ -38,7 +38,7 @@ git add .gitignore README.md LAB_DISTRIBUTION.md GITHUB_UPLOAD.md requirements.t
   "T95 Linkam Temperature Controller, hasbw5, hasgksspp07eh2a.html" \
   "T95 Linkam Temperature Controller, hasbw5, hasgksspp07eh2a_files"
 git commit -m "Initial Linkam T95 FTIR600 controller"
-gh repo create etc-linkam-t95-ftir600 --private --source . --remote origin --push
+gh repo create linkam-t95-ftir600 --private --source . --remote origin --push
 ```
 
 ## Upload Packaged Apps As A Release
