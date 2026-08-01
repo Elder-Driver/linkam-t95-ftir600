@@ -58,6 +58,12 @@ for Cloudflare Pages without disrupting the existing Python desktop builds.
   `1440 × 1024` and `390 × 844` with no horizontal overflow. Demo mode showed
   temperature data, a chart, and enabled Start/Stop with no console errors;
   it sends no serial commands. The visual QA record is in `design-qa.md`.
+- 2026-07-31: pushed the workbench redesign to GitHub and changed
+  `Elder-Driver/etc-linkam-t95-ftir600` visibility to public. Confirmed the
+  Cloudflare custom hostname `https://linkam.aaa.codes/` resolves to the web
+  controller and serves the current static Web Serial UI. Cloudflare still
+  serves static files only; serial traffic remains local to the operator's
+  browser.
 - Browser automation could not capture the Blob download event even though the
   Download button became enabled and produced no console error. Manually verify
   the downloaded CSV file in Chrome/Edge before treating logging as validated.
@@ -91,5 +97,5 @@ docs/HANDOFF.md with decisions, test results, and unfinished work before handoff
 
 1. Manually inspect one downloaded Demo CSV in desktop Chrome/Edge.
 2. Test the Web Serial workflow on the real controller.
-3. Deploy the latest committed `codex/web-controller` branch to Cloudflare Pages
-   with output directory `web`, or perform a Direct Upload after hardware validation.
+3. In desktop Chrome or Edge, open `https://linkam.aaa.codes/` and test the
+   Web Serial workflow on the real controller.
