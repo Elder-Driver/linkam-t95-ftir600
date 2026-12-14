@@ -38,7 +38,13 @@ python3 -m http.server 8788 --directory web
 Open <http://localhost:8788>. Use **Preview with demo data** when no controller
 is connected.
 
-## Cloudflare Pages
+## Production: Cloudflare Workers static assets
+
+Worker `linkam` tracks `main`. Use the repository root, leave Build command
+empty and deploy with `npx wrangler deploy --assets ./web`. Keep the Worker
+name and compatibility date in the root `wrangler.jsonc`.
+
+## Cloudflare Pages (alternative)
 
 Recommended project settings:
 

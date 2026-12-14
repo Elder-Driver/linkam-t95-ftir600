@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-14
 
+Production: Workers Builds tracks main at the repository root, no build command.
+Worker linkam serves web/ only. wrangler.jsonc supplies the missing compatibility
+date and Worker name. Checked JSON and static entry point; verify live after CI.
+
 ### Experimental LN₂ pump panel
 
 Desktop and web: collapsed advanced panel only, explicit Apply, no startup write.
