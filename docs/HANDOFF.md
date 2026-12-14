@@ -2,6 +2,11 @@
 
 Last updated: 2026-12-14
 
+Web console refresh: matching Connect/Disconnect controls, dark monitor and
+light controls, inline Setup & safety below logging. Chrome mock checks passed:
+Stop with help open, manual/auto pump, hold countdown, CSV download/clear,
+unsupported browser and 320–1440 px layout. No physical instrument tested.
+
 Production: Workers Builds tracks main at the repository root, no build command.
 Worker linkam serves web/ only. wrangler.jsonc supplies the missing compatibility
 date and Worker name. Checked JSON and static entry point; verify live after CI.

@@ -233,12 +233,12 @@ function setConnectionState(mode, detail = "") {
 
   if (mode === "hardware") {
     elements.connectionStatus.classList.add("status-online");
-    elements.connectionStatus.textContent = detail || "Device connected · 19200 baud";
+    elements.connectionStatus.textContent = detail || "Connected";
     elements.phaseText.textContent = "Ready";
   } else {
     elements.connectionStatus.classList.add("status-offline");
     elements.connectionStatus.textContent = "Disconnected";
-    elements.phaseText.textContent = "Connect a controller to begin";
+    elements.phaseText.textContent = "";
     elements.currentTemperature.innerHTML = "--.-<span>°C</span>";
     state.currentTemperature = null;
   }
@@ -273,7 +273,7 @@ async function connectDevice() {
     state.programHoldSeconds = 0;
     state.holdStartedAt = null;
     state.autoStopSent = false;
-    setConnectionState("hardware", "Device connected · 19200 baud");
+    setConnectionState("hardware", "Connected");
     showPump(packet.pumpStatus);
     handleTemperature(packet.temperatureC);
     startPolling();
@@ -282,7 +282,7 @@ async function connectDevice() {
     setConnectionState("disconnected");
     if (error?.name !== "NotFoundError") setMessage(error?.message || "Could not connect to the serial device.");
   } finally {
-    elements.connectButton.textContent = "Connect device";
+    elements.connectButton.textContent = "Connect";
     if (state.mode === "disconnected") elements.connectButton.disabled = false;
   }
 }
@@ -529,13 +529,24 @@ function drawChart() {
   const x1 = bounds.width - margin.right;
   const y1 = bounds.height - margin.bottom;
 
-  context.fillStyle = "#fbfdfd";
-  context.strokeStyle = "#d8e3e4";
+  context.fillStyle = "#122239";
+  context.strokeStyle = "#34465e";
   context.lineWidth = 1;
   context.fillRect(x0, y0, x1 - x0, y1 - y0);
   context.strokeRect(x0, y0, x1 - x0, y1 - y0);
 
   if (!state.history.length) {
+    context.strokeStyle = "#263950";
+    context.beginPath();
+    for (let i = 1; i < 6; i++) {
+      const x = x0 + (x1 - x0) * i / 6;
+      const y = y0 + (y1 - y0) * i / 6;
+      context.moveTo(x, y0);
+      context.lineTo(x, y1);
+      context.moveTo(x0, y);
+      context.lineTo(x1, y);
+    }
+    context.stroke();
     elements.chartEmpty.hidden = false;
     return;
   }
@@ -568,12 +579,12 @@ function drawChart() {
   for (let index = 0; index < 5; index += 1) {
     const fraction = index / 4;
     const y = y1 - fraction * (y1 - y0);
-    context.strokeStyle = "#e8eeee";
+    context.strokeStyle = "#293c54";
     context.beginPath();
     context.moveTo(x0, y);
     context.lineTo(x1, y);
     context.stroke();
-    context.fillStyle = "#587078";
+    context.fillStyle = "#acbfd6";
     context.textAlign = "right";
     context.fillText((minimum + fraction * (maximum - minimum)).toFixed(1), x0 - 8, y);
   }
@@ -582,19 +593,19 @@ function drawChart() {
     const targetY = yAt(state.programTarget);
     context.save();
     context.setLineDash([7, 5]);
-    context.strokeStyle = "#b83d4b";
+    context.strokeStyle = "#ffb878";
     context.beginPath();
     context.moveTo(x0, targetY);
     context.lineTo(x1, targetY);
     context.stroke();
     context.restore();
-    context.fillStyle = "#962f3b";
+    context.fillStyle = "#ffb878";
     context.textAlign = "right";
     context.fillText(`Target ${state.programTarget.toFixed(1)} °C`, x1 - 7, targetY - 11);
   }
 
   if (recent.length >= 2) {
-    context.strokeStyle = "#1677a8";
+    context.strokeStyle = "#60dcff";
     context.lineWidth = 2.4;
     context.lineJoin = "round";
     context.beginPath();
@@ -608,12 +619,12 @@ function drawChart() {
   }
 
   const latest = recent.at(-1);
-  context.fillStyle = "#1677a8";
+  context.fillStyle = "#60dcff";
   context.beginPath();
   context.arc(xAt(latest.timestamp), yAt(latest.temperature), 4, 0, Math.PI * 2);
   context.fill();
 
-  context.fillStyle = "#587078";
+  context.fillStyle = "#acbfd6";
   context.textBaseline = "alphabetic";
   context.textAlign = "left";
   context.fillText(formatTime(firstTime), x0, bounds.height - 8);
@@ -625,6 +636,19 @@ function formatTime(date) {
   return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
 }
 
+const setup = document.querySelector("#setup");
+const helpButton = document.querySelector("#helpButton");
+function toggleSetup() {
+  setup.hidden = !setup.hidden;
+  helpButton.setAttribute("aria-expanded", String(!setup.hidden));
+  if (setup.hidden) helpButton.focus();
+  else document.querySelector("#closeSetup").focus();
+}
+helpButton.onclick = toggleSetup;
+document.querySelector("#closeSetup").onclick = toggleSetup;
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !setup.hidden) toggleSetup();
+});
 elements.connectButton.addEventListener("click", connectDevice);
 elements.disconnectButton.addEventListener("click", disconnectDevice);
 elements.programForm.addEventListener("submit", startProgram);

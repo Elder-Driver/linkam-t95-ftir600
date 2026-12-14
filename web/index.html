@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0f4c5c" />
+    <meta name="theme-color" content="#121e32" />
     <meta
       name="description"
       content="ETC Lab browser controller for the Linkam T95 and FTIR600 temperature stage."
     />
     <title>ETC Lab · Linkam T95 / FTIR600</title>
     <link rel="icon" href="assets/etc-lab-logo.png" />
-    <link rel="stylesheet" href="styles.css?v=20261214-pump" />
+    <link rel="stylesheet" href="styles.css?v=20261214-console" />
   </head>
   <body>
     <main class="app-shell">
@@ -18,15 +18,15 @@
         <div class="brand">
           <img src="assets/etc-lab-logo.png" alt="ETC Lab" width="171" height="40" />
           <div class="brand-copy">
-            <p class="eyebrow">Temperature stage control</p>
             <h1>Linkam T95 <span>/ FTIR600</span></h1>
           </div>
         </div>
 
         <div class="connection-actions">
+          <button id="helpButton" class="text-button" aria-controls="setup" aria-expanded="false">Setup &amp; safety</button>
           <p id="connectionStatus" class="status-badge status-offline" role="status">Disconnected</p>
-          <button id="connectButton" class="button button-primary" type="button">Connect device</button>
-          <button id="disconnectButton" class="button button-secondary" type="button" disabled>Disconnect</button>
+          <button id="connectButton" class="button button-primary" type="button">Connect</button>
+          <button id="disconnectButton" class="button button-primary" hidden type="button" disabled>Disconnect</button>
         </div>
       </header>
 
@@ -50,7 +50,7 @@
             <p id="currentTemperature" class="temperature-value">--.-<span>°C</span></p>
           </div>
           <div class="phase-block">
-            <p id="phaseText" class="phase-text">Connect a controller to begin</p>
+            <p id="phaseText" class="phase-text"></p>
             <p id="holdRemaining" class="hold-text" aria-live="polite"></p>
           </div>
           </article>
@@ -68,7 +68,7 @@
             </div>
             <div class="chart-wrap">
               <canvas id="temperatureChart" aria-label="Temperature history chart"></canvas>
-              <p id="chartEmpty" class="chart-empty">Waiting for temperature data</p>
+              <p id="chartEmpty" class="chart-empty">Connect to view live temperature</p>
             </div>
           </section>
         </section>
@@ -77,14 +77,13 @@
           <form id="programForm" novalidate>
           <div class="section-heading">
             <div>
-              <p class="section-label">Temperature control</p>
               <h2>Ramp and hold</h2>
             </div>
           </div>
 
           <div class="field-grid">
             <label>
-              <span>Target temperature</span>
+              <span>Target</span>
               <span class="input-with-unit">
                 <input id="targetInput" name="target" type="number" value="25.0" min="-195" max="600" step="0.1" required />
                 <span>°C</span>
@@ -115,7 +114,7 @@
           <section class="pump" aria-label="Liquid nitrogen pump">
             <div class="section-heading">
               <h2>LN₂ pump</h2>
-              <span>Reported <strong id="pumpReading">—</strong></span>
+              <span>Readback <strong id="pumpReading">—</strong></span>
             </div>
             <div class="pump-controls">
               <div class="modes" role="group" aria-label="Requested pump mode">
@@ -130,17 +129,13 @@
               <button id="applyPump" class="button button-primary" type="button" disabled>Apply</button>
             </div>
             <small id="pumpNote" role="status"></small>
-            <small>Experimental · Verify on controller. Stop does not reset pump mode.</small>
           </section>
-          <p class="safety-note">
-            Before heating or cooling, verify the stage, sample, window material, purge, water, and LN₂ setup.
-            Always press Stop before closing the tab; a browser or USB disconnect cannot guarantee that the controller stops.
-          </p>
+          <p class="safety-note">Stop leaves pump mode unchanged. Disconnect ≠ Stop.</p>
         </section>
       </section>
 
-      <section class="logging-panel" aria-label="Local logging">
-        <p class="section-label">Local logging</p>
+      <section class="logging-panel" aria-label="Data logging">
+        <p class="section-label">Data logging</p>
         <label class="toggle-row">
           <input id="loggingToggle" type="checkbox" />
           <span>
@@ -156,11 +151,21 @@
         </div>
       </section>
 
-      <footer>
-        <p>ETC Lab · Local browser-to-serial control · No device data is sent to Cloudflare</p>
-      </footer>
+      <section hidden id="setup" aria-labelledby="setupTitle">
+        <div class="section-heading">
+          <h2 id="setupTitle">Setup &amp; safety</h2>
+          <button id="closeSetup" class="button button-secondary">Close</button>
+        </div>
+        <h3>Connect</h3>
+        <p>Use desktop Chrome or Edge. Connect the T95 via RS-232 and select its serial port. If the USB adapter is missing, check its driver and cable. Close other apps using that port.</p>
+        <h3>Before starting</h3>
+        <p>Verify the stage, sample, window material, purge, water and LN₂ setup. Pump control is experimental. Verify mode and speed on the controller.</p>
+        <h3>Before leaving</h3>
+        <p>Press Stop and check the controller. Stop does not reset pump mode. Closing the tab or losing USB does not guarantee a stop.</p>
+        <p>Serial data stays local. Download the CSV before closing the tab.</p>
+      </section>
     </main>
 
-    <script type="module" src="app.js?v=20261214-pump"></script>
+    <script type="module" src="app.js?v=20261214-console"></script>
   </body>
 </html>

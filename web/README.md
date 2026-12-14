@@ -70,7 +70,8 @@ browser attached to the instrument.
 
 1. Use desktop Chrome or Edge on the instrument computer.
 2. Connect the USB-RS232 adapter and power on the T95.
-3. Click **Connect device** and select the adapter.
+3. Click **Connect** and select the adapter. If your OS does not list its serial
+   port, check the USB connection and adapter driver. See **Setup & safety**.
 4. Confirm the displayed room temperature is plausible.
 5. Start with `25 °C`, `1 °C/min`, and a short hold.
 6. Confirm Start, Stop, automatic hold completion, and downloaded CSV data.

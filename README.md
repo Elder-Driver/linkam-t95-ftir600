@@ -20,7 +20,7 @@ Open this link in desktop Chrome or Edge:
 
 <https://linkam.aaa.codes/>
 
-Click `Connect device`, choose the USB-RS232 serial adapter, then use Start and
+Click `Connect`, choose the USB-RS232 serial adapter, then use Start and
 Stop in the page. The web page connects to the instrument from your own browser;
 instrument data is not sent to Cloudflare.
 
