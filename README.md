@@ -178,7 +178,16 @@ The GUI automatically scans USB-RS232 ports, finds the Linkam controller by send
 - Start / Stop
 - Optional CSV temperature logging
 
-CSV logging is off by default. Use `Choose...` to select a save location; selecting a CSV file also enables logging. The GUI does not expose manual Heat, Cool, pump, raw status, error byte, or general status controls. Those are intentionally hidden to keep the operator interface simple.
+CSV logging is off by default. Use `Choose...` to select a save location; selecting a CSV file also enables logging.
+
+### Advanced · LN₂ pump (experimental, source builds only)
+
+Below Start/Stop, expand the advanced panel, select Auto or Manual 0–30 and press Apply.
+The number beside the heading is the reported speed level, not measured flow or
+mode confirmation. A dash means unavailable. No pump command is sent on connection.
+Manual mode and speed are separate writes: a failure can leave manual mode active.
+Verify both on the controller. Stop and disconnect do not explicitly restore Auto.
+Hardware compatibility and reply behavior have not been verified.
 
 ## Safety Limits
 
@@ -278,9 +287,9 @@ Each command is sent as ASCII followed by carriage return, `\r`.
 | `O` | Hold | Immediate controller hold command from DESY mapping. Not used because this app manages hold timing in software. | No |
 | `H` | Heat override | Hidden from GUI to avoid confusing operator workflow. | No |
 | `C` | Cool override | Hidden from GUI to avoid confusing operator workflow. | No |
-| `Pa` | Pump automatic mode | From DESY mapping; not exposed in GUI. | No |
-| `Pm` | Pump manual mode | From DESY mapping; not exposed in GUI. | No |
-| `P<char>` | Pump speed | DESY maps speed `0..30` to `chr(speed + 48)`. Not exposed in GUI. | No |
+| `Pa` | Pump automatic mode | Advanced only, experimental | Advanced |
+| `Pm` | Pump manual mode | Advanced only, experimental | Advanced |
+| `P<char>` | Pump speed | DESY maps speed `0..30` to `chr(speed + 48)`. | Advanced |
 
 ## Status Packet Parsing
 

@@ -11,6 +11,7 @@ from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
 import serial
+from linkam_t95_rs232 import pump_speed_command
 
 from linkam_t95_rs232 import DEFAULT_BAUD, T95Serial, StatusPacket, auto_candidate_ports, find_t95, parse_status_packet
 
@@ -179,6 +180,22 @@ class LinkamApp:
         self.stop_button = ttk.Button(buttons, text="Stop", command=self.stop_program, state="disabled")
         self.stop_button.grid(row=0, column=1, padx=(6, 0), sticky="ew")
 
+        self.pump_busy = False
+        self.pump_open = tk.BooleanVar()
+        self.pump_reading = tk.StringVar(value="Advanced · LN₂ pump  —")
+        self.pump_panel = ttk.Frame(controls)
+        self.pump_panel.grid(row=5, column=0, columnspan=2, padx=12, sticky="ew")
+        self.pump_panel.grid_remove()
+        ttk.Checkbutton(controls, textvariable=self.pump_reading, variable=self.pump_open,
+                        command=self._toggle_pump).grid(row=4, column=0, columnspan=2, padx=12, sticky="w")
+        self.pump_choice = ttk.Combobox(self.pump_panel, state="readonly", width=15,
+                                        values=["Auto"] + [f"Manual · {i}" for i in range(31)])
+        self.pump_choice.grid(row=0, column=0)
+        self.pump_apply = ttk.Button(self.pump_panel, text="Apply", command=self._apply_pump, state="disabled")
+        self.pump_apply.grid(row=0, column=1)
+        self.pump_note = tk.StringVar(value="Experimental · Stop does not reset pump mode.")
+        ttk.Label(self.pump_panel, textvariable=self.pump_note, wraplength=300).grid(row=1, columnspan=2)
+
         logging = ttk.LabelFrame(bottom, text="Logging")
         logging.grid(row=0, column=1, padx=(8, 0), sticky="nsew")
         logging.columnconfigure(0, weight=1)
@@ -267,6 +284,11 @@ class LinkamApp:
         self._schedule_poll(soon=True)
 
     def disconnect(self) -> None:
+        self.pump_open.set(False)
+        self._toggle_pump()
+        self.pump_choice.set("")
+        self.pump_reading.set("Advanced · LN₂ pump  —")
+        self.pump_note.set("Experimental · Stop does not reset pump mode.")
         self.connected = False
         self.program_active = False
         self.hold_started_at = None
@@ -281,9 +303,39 @@ class LinkamApp:
         self.disconnect_button.configure(state="disabled")
         self._set_controls_enabled(False)
 
+    def _toggle_pump(self) -> None:
+        if self.pump_open.get():
+            self.pump_panel.grid()
+        else:
+            self.pump_panel.grid_remove()
+
+    def _apply_pump(self) -> None:
+        index = self.pump_choice.current()
+        if index < 0 or not self.connected or self.command_busy or self.pump_busy:
+            return
+        commands = ["Pa"] if index == 0 else ["Pm", pump_speed_command(index - 1)]
+        self.pump_busy = True
+        self.pump_note.set("Sending…")
+        for widget in (self.start_button, self.scan_button, self.disconnect_button, self.pump_apply, self.pump_choice):
+            widget.configure(state="disabled")
+        threading.Thread(target=self._pump_worker, args=(self.controller, commands), daemon=True).start()
+
+    def _pump_worker(self, controller: T95Serial, commands: list[str]) -> None:
+        try:
+            with self.serial_lock:
+                for command in commands:
+                    if self.command_busy or controller is not self.controller or not controller.send_control(command):
+                        raise RuntimeError("Pump command interrupted or unanswered")
+                    time.sleep(0.18)
+            note = "Sent · Verify on controller. Stop does not reset pump mode."
+        except Exception:
+            note = "Pump state unknown. Check mode and speed on controller."
+        self.events.put(("pump_done", note))
+
     def _set_controls_enabled(self, enabled: bool) -> None:
         state = "normal" if enabled else "disabled"
-        self.start_button.configure(state=state)
+        self.start_button.configure(state="disabled" if self.pump_busy else state)
+        self.pump_apply.configure(state="disabled" if self.pump_busy else state)
         self.stop_button.configure(state=state)
 
     def _schedule_poll(self, soon: bool = False) -> None:
@@ -407,6 +459,10 @@ class LinkamApp:
         return False
 
     def update_status(self, packet: StatusPacket) -> None:
+        raw = packet.pump_status
+        speed = f"{raw - 128} / 30" if raw is not None and 128 <= raw <= 158 and packet.temperature_c is not None else "—"
+        if self.connected:
+            self.pump_reading.set(f"Advanced · LN₂ pump  {speed}")
         now = datetime.now()
         temp = packet.temperature_c
         if temp is None:
@@ -549,6 +605,13 @@ class LinkamApp:
                 self.phase_var.set("Waiting for rescan")
             elif kind == "status":
                 self.update_status(payload)
+            elif kind == "pump_done":
+                self.pump_busy = False
+                self.pump_note.set(payload)
+                self.pump_choice.configure(state="readonly")
+                self.scan_button.configure(state="normal")
+                self.disconnect_button.configure(state="normal" if self.connected else "disabled")
+                self._set_controls_enabled(self.connected and not self.command_busy)
             elif kind == "program_started":
                 self._program_started(payload)
             elif kind == "program_stopped":

@@ -251,6 +251,12 @@ def scan_ports(ports: Iterable[str] | None, baudrates: Iterable[int], timeout: f
     return 0 if found else 2
 
 
+def pump_speed_command(speed: int) -> str:
+    if type(speed) is not int or not 0 <= speed <= 30:
+        raise ValueError("speed must be from 0 to 30")
+    return "P" + chr(speed + 48)
+
+
 def build_control_command(args: argparse.Namespace) -> str:
     name = args.command_name
     if name == "set-rate":
@@ -260,9 +266,7 @@ def build_control_command(args: argparse.Namespace) -> str:
         value = int(round(args.celsius * 10))
         return f"L1{value}"
     if name == "speed":
-        if not 0 <= args.value <= 30:
-            raise ValueError("speed must be from 0 to 30")
-        return "P" + chr(args.value + 48)
+        return pump_speed_command(args.value)
 
     fixed = {
         "start": "S",

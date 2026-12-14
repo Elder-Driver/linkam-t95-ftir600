@@ -111,6 +111,18 @@
             <button id="startButton" class="button button-start" type="submit" disabled>Start program</button>
             <button id="stopButton" class="button button-stop" type="button" disabled>Stop</button>
           </div>
+          <details class="pump" id="pumpPanel">
+            <summary>Advanced · LN₂ pump <span id="pumpReading">—</span></summary>
+            <div>
+              <select id="pumpChoice" aria-label="Requested pump setting">
+                <option value="">Select setting</option>
+                <option value="auto">Auto</option>
+              </select>
+              <button id="applyPump" class="button button-secondary" type="button" disabled>Apply</button>
+            </div>
+            <small id="pumpNote" role="status"></small>
+            <small>Experimental · Verify on controller. Stop does not reset pump mode.</small>
+          </details>
           <p class="safety-note">
             Before heating or cooling, verify the stage, sample, window material, purge, water, and LN₂ setup.
             Always press Stop before closing the tab; a browser or USB disconnect cannot guarantee that the controller stops.

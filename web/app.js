@@ -160,9 +160,60 @@ function clearMessage() {
   elements.messageText.textContent = "";
 }
 
+const pumpChoice = document.querySelector("#pumpChoice");
+const pumpButton = document.querySelector("#applyPump");
+const pumpNote = document.querySelector("#pumpNote");
+const pumpReading = document.querySelector("#pumpReading");
+for (let i = 0; i <= 30; i++) pumpChoice.add(new Option(`Manual · ${i}`, String(i)));
+let pumpPending = false;
+function updatePumpControls() {
+  pumpChoice.disabled = state.mode === "disconnected" || state.busy || pumpPending;
+  pumpButton.disabled = pumpChoice.disabled || !pumpChoice.value;
+}
+function showPump(raw) {
+  pumpReading.textContent = raw >= 128 && raw <= 158 ? `${raw - 128} / 30` : "—";
+}
+pumpChoice.addEventListener("change", updatePumpControls);
+pumpButton.addEventListener("click", async () => {
+  if (pumpButton.disabled) return;
+  const value = pumpChoice.value;
+  const auto = value === "auto";
+  const speed = Number(value);
+  if (!auto && (!value || !Number.isInteger(speed) || speed < 0 || speed > 30)) return;
+  if (state.mode === "demo") {
+    showPump(auto ? null : speed + 128);
+    pumpNote.textContent = "Simulated · " + pumpChoice.selectedOptions[0].text;
+    return;
+  }
+  if (state.mode !== "hardware") return;
+  const port = serialController.port;
+  pumpPending = true;
+  updatePumpControls();
+  elements.disconnectButton.disabled = elements.startButton.disabled = true;
+  pumpNote.textContent = "Sending…";
+  try {
+    for (const command of auto ? ["Pa"] : ["Pm", "P" + String.fromCharCode(speed + 48)]) {
+      if (state.mode !== "hardware" || serialController.port !== port || state.busy) throw new Error();
+      const reply = await serialController.transact(command);
+      if (!reply.length) throw new Error();
+    }
+    pumpNote.textContent = "Sent · " + pumpChoice.selectedOptions[0].text + " — verify on controller.";
+  } catch {
+    pumpNote.textContent = "Pump state unknown. Check mode and speed on controller.";
+  } finally {
+    pumpPending = false;
+    setBusy(state.busy);
+  }
+});
+
 function setConnectionState(mode, detail = "") {
   state.mode = mode;
   if (mode === "disconnected") state.busy = false;
+  document.querySelector("#pumpPanel").open = false;
+  pumpChoice.value = "";
+  pumpNote.textContent = "";
+  showPump(null);
+  updatePumpControls();
   const connected = mode === "hardware" || mode === "demo";
   elements.connectionStatus.className = "status-badge";
 
@@ -213,6 +264,7 @@ async function connectDevice() {
     state.holdStartedAt = null;
     state.autoStopSent = false;
     setConnectionState("hardware", "Device connected · 19200 baud");
+    showPump(packet.pumpStatus);
     handleTemperature(packet.temperatureC);
     startPolling();
   } catch (error) {
@@ -254,9 +306,11 @@ async function disconnectDevice() {
 function startPolling() {
   window.clearInterval(state.pollTimer);
   state.pollTimer = window.setInterval(async () => {
-    if (state.mode !== "hardware" || state.busy) return;
+    if (state.mode !== "hardware" || state.busy || pumpPending) return;
     try {
       const packet = parseStatusPacket(await serialController.transact("T"));
+      if (state.mode !== "hardware") return;
+      showPump(looksLikeT95(packet) ? packet.pumpStatus : null);
       if (looksLikeT95(packet)) handleTemperature(packet.temperatureC);
     } catch (error) {
       handleConnectionFailure(error);
@@ -318,6 +372,7 @@ function stopTimers() {
 }
 
 async function startProgram(event) {
+  if (pumpPending) return event.preventDefault();
   event.preventDefault();
   clearMessage();
   elements.validationMessage.textContent = "";
@@ -386,10 +441,11 @@ async function stopProgram({ automatic = false } = {}) {
 function setBusy(busy) {
   state.busy = busy;
   const connected = state.mode !== "disconnected";
-  elements.startButton.disabled = !connected || busy;
+  updatePumpControls();
+  elements.startButton.disabled = !connected || busy || pumpPending;
   elements.stopButton.disabled = !connected || busy;
   elements.connectButton.disabled = connected || busy;
-  elements.disconnectButton.disabled = !connected || busy;
+  elements.disconnectButton.disabled = !connected || busy || pumpPending;
 }
 
 function handleTemperature(temperature) {

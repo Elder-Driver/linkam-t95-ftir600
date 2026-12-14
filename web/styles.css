@@ -360,6 +360,13 @@ input:focus-visible {
   transform: translate(-50%, -50%);
 }
 
+.pump { margin-top: 14px; color: var(--ink-soft); font-size: .85rem; }
+.pump summary { cursor: pointer; font-weight: 700; }
+.pump summary span { float: right; font-variant-numeric: tabular-nums; }
+.pump div { display: flex; gap: 8px; margin-top: 10px; }
+.pump select { flex: 1; min-width: 0; color: inherit; font: inherit; border: 1px solid #bdd1d4; border-radius: 8px; background: white; padding: 6px; }
+.pump small { display: block; margin-top: 6px; line-height: 1.4; }
+
 .program-panel {
   min-width: 0;
   padding: 28px 30px;

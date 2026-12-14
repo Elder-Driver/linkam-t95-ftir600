@@ -1,6 +1,18 @@
 # Project handoff
 
-Last updated: 2026-07-30
+Last updated: 2026-12-14
+
+### Experimental LN₂ pump panel
+
+Desktop and web: collapsed advanced panel only, explicit Apply, no startup write.
+DESY mapping: Pa or Pm then P + ASCII(48 + level); T byte 2 minus 128
+reported only in 0–30. No response interrupts the sequence; nonempty responses
+are not proof of acceptance. No change to temperature limits or program commands.
+Python compilation and mocked Tk/Chrome serial tests passed (manual 30, Auto,
+missing reply). Chrome demo: chart, Start/Stop, hold countdown, logging, CSV
+download, clear, unsupported notice and 1215/375 px overflow checks passed.
+Before release, verify pump model, mode, replies, speed readback and Stop behavior
+on real equipment. No real hardware used; desktop packages not rebuilt.
 
 ## Current objective
 
