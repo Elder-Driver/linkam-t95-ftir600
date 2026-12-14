@@ -20,7 +20,6 @@ const elements = {
   connectButton: document.querySelector("#connectButton"),
   connectionStatus: document.querySelector("#connectionStatus"),
   currentTemperature: document.querySelector("#currentTemperature"),
-  demoButton: document.querySelector("#demoButton"),
   disconnectButton: document.querySelector("#disconnectButton"),
   dismissMessage: document.querySelector("#dismissMessage"),
   downloadButton: document.querySelector("#downloadButton"),
@@ -29,7 +28,6 @@ const elements = {
   loggingToggle: document.querySelector("#loggingToggle"),
   messageBar: document.querySelector("#messageBar"),
   messageText: document.querySelector("#messageText"),
-  noticeDemoButton: document.querySelector("#noticeDemoButton"),
   phaseText: document.querySelector("#phaseText"),
   programForm: document.querySelector("#programForm"),
   rateInput: document.querySelector("#rateInput"),
@@ -140,9 +138,6 @@ const state = {
   holdStartedAt: null,
   autoStopSent: false,
   pollTimer: null,
-  demoTimer: null,
-  demoTemperature: 21.8,
-  demoStartedAt: performance.now(),
 };
 
 function delay(milliseconds) {
@@ -160,31 +155,50 @@ function clearMessage() {
   elements.messageText.textContent = "";
 }
 
-const pumpChoice = document.querySelector("#pumpChoice");
+const autoButton = document.querySelector("#pumpAuto");
+const manualButton = document.querySelector("#pumpManual");
+const speedInput = document.querySelector("#pumpSpeed");
+const plus = document.querySelector("#pumpPlus");
+const minus = document.querySelector("#pumpMinus");
+let requestedMode = null;
+let reportedSpeed = null;
 const pumpButton = document.querySelector("#applyPump");
 const pumpNote = document.querySelector("#pumpNote");
 const pumpReading = document.querySelector("#pumpReading");
-for (let i = 0; i <= 30; i++) pumpChoice.add(new Option(`Manual · ${i}`, String(i)));
 let pumpPending = false;
 function updatePumpControls() {
-  pumpChoice.disabled = state.mode === "disconnected" || state.busy || pumpPending;
-  pumpButton.disabled = pumpChoice.disabled || !pumpChoice.value;
+  const locked = state.mode !== "hardware" || state.busy || pumpPending;
+  const manual = requestedMode === "manual";
+  autoButton.disabled = manualButton.disabled = locked;
+  autoButton.setAttribute("aria-pressed", requestedMode === "auto");
+  manualButton.setAttribute("aria-pressed", manual);
+  speedInput.disabled = locked || !manual;
+  plus.disabled = locked || !manual || speedInput.valueAsNumber >= 30;
+  minus.disabled = locked || !manual || speedInput.valueAsNumber <= 0;
+  pumpButton.disabled = locked || !requestedMode || (manual && !speedInput.validity.valid);
 }
 function showPump(raw) {
-  pumpReading.textContent = raw >= 128 && raw <= 158 ? `${raw - 128} / 30` : "—";
+  reportedSpeed = raw >= 128 && raw <= 158 ? raw - 128 : null;
+  pumpReading.textContent = reportedSpeed === null ? "—" : `${reportedSpeed} / 30`;
 }
-pumpChoice.addEventListener("change", updatePumpControls);
+autoButton.onclick = () => {
+  requestedMode = "auto";
+  speedInput.value = "";
+  updatePumpControls();
+};
+manualButton.onclick = () => {
+  if (requestedMode !== "manual") speedInput.value = reportedSpeed ?? "";
+  requestedMode = "manual";
+  updatePumpControls();
+};
+speedInput.oninput = updatePumpControls;
+plus.onclick = () => { speedInput.stepUp(); updatePumpControls(); };
+minus.onclick = () => { speedInput.stepDown(); updatePumpControls(); };
 pumpButton.addEventListener("click", async () => {
   if (pumpButton.disabled) return;
-  const value = pumpChoice.value;
-  const auto = value === "auto";
-  const speed = Number(value);
-  if (!auto && (!value || !Number.isInteger(speed) || speed < 0 || speed > 30)) return;
-  if (state.mode === "demo") {
-    showPump(auto ? null : speed + 128);
-    pumpNote.textContent = "Simulated · " + pumpChoice.selectedOptions[0].text;
-    return;
-  }
+  const auto = requestedMode === "auto";
+  const speed = speedInput.valueAsNumber;
+  if (!auto && (!Number.isInteger(speed) || speed < 0 || speed > 30)) return;
   if (state.mode !== "hardware") return;
   const port = serialController.port;
   pumpPending = true;
@@ -197,7 +211,7 @@ pumpButton.addEventListener("click", async () => {
       const reply = await serialController.transact(command);
       if (!reply.length) throw new Error();
     }
-    pumpNote.textContent = "Sent · " + pumpChoice.selectedOptions[0].text + " — verify on controller.";
+    pumpNote.textContent = "Sent · " + (auto ? "Auto" : "Manual " + speed) + " — verify on controller.";
   } catch {
     pumpNote.textContent = "Pump state unknown. Check mode and speed on controller.";
   } finally {
@@ -209,22 +223,18 @@ pumpButton.addEventListener("click", async () => {
 function setConnectionState(mode, detail = "") {
   state.mode = mode;
   if (mode === "disconnected") state.busy = false;
-  document.querySelector("#pumpPanel").open = false;
-  pumpChoice.value = "";
+  requestedMode = null;
+  speedInput.value = "";
   pumpNote.textContent = "";
   showPump(null);
   updatePumpControls();
-  const connected = mode === "hardware" || mode === "demo";
+  const connected = mode === "hardware";
   elements.connectionStatus.className = "status-badge";
 
   if (mode === "hardware") {
     elements.connectionStatus.classList.add("status-online");
     elements.connectionStatus.textContent = detail || "Device connected · 19200 baud";
     elements.phaseText.textContent = "Ready";
-  } else if (mode === "demo") {
-    elements.connectionStatus.classList.add("status-demo");
-    elements.connectionStatus.textContent = "Demo mode · no commands sent";
-    elements.phaseText.textContent = "Simulated controller ready";
   } else {
     elements.connectionStatus.classList.add("status-offline");
     elements.connectionStatus.textContent = "Disconnected";
@@ -233,12 +243,12 @@ function setConnectionState(mode, detail = "") {
     state.currentTemperature = null;
   }
 
-  elements.connectButton.disabled = connected;
+  elements.connectButton.hidden = connected;
+  elements.disconnectButton.hidden = !connected;
+  elements.connectButton.disabled = connected || !("serial" in navigator);
   elements.disconnectButton.disabled = !connected;
   elements.startButton.disabled = !connected || state.busy;
   elements.stopButton.disabled = !connected || state.busy;
-  elements.demoButton.textContent = mode === "demo" ? "Demo mode active" : "Preview with demo data";
-  elements.demoButton.disabled = mode === "demo";
 }
 
 async function connectDevice() {
@@ -338,37 +348,9 @@ async function handleConnectionFailure(error) {
   drawChart();
 }
 
-function startDemo() {
-  if (state.mode === "hardware") return;
-  clearMessage();
-  stopTimers();
-  state.history = [];
-  state.programActive = false;
-  state.programTarget = null;
-  state.programHoldSeconds = 0;
-  state.holdStartedAt = null;
-  state.autoStopSent = false;
-  elements.holdRemaining.textContent = "";
-  state.demoTemperature = 21.8;
-  state.demoStartedAt = performance.now();
-  setConnectionState("demo");
-  handleTemperature(state.demoTemperature);
-  state.demoTimer = window.setInterval(() => {
-    const target = state.programActive && Number.isFinite(state.programTarget) ? state.programTarget : 22.4;
-    const rate = Number(elements.rateInput.value) || 1;
-    const maximumStep = Math.max(0.025, rate / 60);
-    const delta = target - state.demoTemperature;
-    state.demoTemperature += Math.sign(delta) * Math.min(Math.abs(delta), maximumStep);
-    state.demoTemperature += Math.sin((performance.now() - state.demoStartedAt) / 8000) * 0.008;
-    handleTemperature(state.demoTemperature);
-  }, POLL_INTERVAL_MS);
-}
-
 function stopTimers() {
   window.clearInterval(state.pollTimer);
-  window.clearInterval(state.demoTimer);
   state.pollTimer = null;
-  state.demoTimer = null;
 }
 
 async function startProgram(event) {
@@ -645,8 +627,6 @@ function formatTime(date) {
 
 elements.connectButton.addEventListener("click", connectDevice);
 elements.disconnectButton.addEventListener("click", disconnectDevice);
-elements.demoButton.addEventListener("click", startDemo);
-elements.noticeDemoButton.addEventListener("click", startDemo);
 elements.programForm.addEventListener("submit", startProgram);
 elements.stopButton.addEventListener("click", () => stopProgram());
 elements.downloadButton.addEventListener("click", downloadCsv);
@@ -677,5 +657,3 @@ if ("serial" in navigator) {
 setConnectionState("disconnected");
 updateLoggingControls();
 drawChart();
-
-if (new URLSearchParams(window.location.search).get("demo") === "1") startDemo();

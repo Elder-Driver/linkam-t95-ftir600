@@ -25,7 +25,7 @@ before operating or modifying this interface.
 - The operator must choose and authorize the serial port.
 
 Safari and Firefox are not supported for hardware control. They can display the
-interface and run Demo mode, but cannot access the controller.
+interface but cannot access the controller.
 
 ## Local preview
 
@@ -35,8 +35,12 @@ From the repository root:
 python3 -m http.server 8788 --directory web
 ```
 
-Open <http://localhost:8788>. Use **Preview with demo data** when no controller
-is connected.
+Open <http://localhost:8788>. Without a controller the page remains disconnected.
+
+The LN₂ pump panel shows the reported level separately from the requested
+setting. Select Auto or choose Manual and adjust 0–30 with + / − or the keyboard.
+Only Apply sends a pump request. Verify on the controller; Stop does not send
+a pump reset. This experimental feature has not been verified with hardware.
 
 ## Production: Cloudflare Workers static assets
 

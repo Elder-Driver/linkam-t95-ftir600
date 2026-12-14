@@ -10,7 +10,7 @@
     />
     <title>ETC Lab · Linkam T95 / FTIR600</title>
     <link rel="icon" href="assets/etc-lab-logo.png" />
-    <link rel="stylesheet" href="styles.css?v=20260730-workbench2" />
+    <link rel="stylesheet" href="styles.css?v=20261214-pump" />
   </head>
   <body>
     <main class="app-shell">
@@ -33,9 +33,8 @@
       <section id="browserNotice" class="notice notice-warning" hidden>
         <div>
           <strong>Serial access is unavailable in this browser.</strong>
-          <span>Open this page in desktop Chrome or Edge, or use Demo mode to preview it.</span>
+          <span>Open this page in desktop Chrome or Edge.</span>
         </div>
-        <button id="noticeDemoButton" class="button button-secondary" type="button">Open demo</button>
       </section>
 
       <section id="messageBar" class="notice" role="alert" hidden>
@@ -74,10 +73,11 @@
           </section>
         </section>
 
-        <form id="programForm" class="program-panel" novalidate>
+        <section class="program-panel">
+          <form id="programForm" novalidate>
           <div class="section-heading">
             <div>
-              <p class="section-label">Temperature program</p>
+              <p class="section-label">Temperature control</p>
               <h2>Ramp and hold</h2>
             </div>
           </div>
@@ -111,23 +111,32 @@
             <button id="startButton" class="button button-start" type="submit" disabled>Start program</button>
             <button id="stopButton" class="button button-stop" type="button" disabled>Stop</button>
           </div>
-          <details class="pump" id="pumpPanel">
-            <summary>Advanced · LN₂ pump <span id="pumpReading">—</span></summary>
-            <div>
-              <select id="pumpChoice" aria-label="Requested pump setting">
-                <option value="">Select setting</option>
-                <option value="auto">Auto</option>
-              </select>
-              <button id="applyPump" class="button button-secondary" type="button" disabled>Apply</button>
+          </form>
+          <section class="pump" aria-label="Liquid nitrogen pump">
+            <div class="section-heading">
+              <h2>LN₂ pump</h2>
+              <span>Reported <strong id="pumpReading">—</strong></span>
+            </div>
+            <div class="pump-controls">
+              <div class="modes" role="group" aria-label="Requested pump mode">
+                <button type="button" id="pumpAuto" aria-pressed="false">Auto</button>
+                <button type="button" id="pumpManual" aria-pressed="false">Manual</button>
+              </div>
+              <div class="stepper">
+                <button id="pumpPlus" type="button" aria-label="Increase pump speed">+</button>
+                <input id="pumpSpeed" type="number" min="0" max="30" step="1" placeholder="0–30" aria-label="Requested pump speed, 0 to 30" required />
+                <button id="pumpMinus" type="button" aria-label="Decrease pump speed">−</button>
+              </div>
+              <button id="applyPump" class="button button-primary" type="button" disabled>Apply</button>
             </div>
             <small id="pumpNote" role="status"></small>
             <small>Experimental · Verify on controller. Stop does not reset pump mode.</small>
-          </details>
+          </section>
           <p class="safety-note">
             Before heating or cooling, verify the stage, sample, window material, purge, water, and LN₂ setup.
             Always press Stop before closing the tab; a browser or USB disconnect cannot guarantee that the controller stops.
           </p>
-        </form>
+        </section>
       </section>
 
       <section class="logging-panel" aria-label="Local logging">
@@ -136,7 +145,7 @@
           <input id="loggingToggle" type="checkbox" />
           <span>
             <strong>Record temperature</strong>
-            <small>Readings stay in this browser tab until downloaded or cleared.</small>
+            <small>Save CSV before closing this tab.</small>
           </span>
         </label>
         <p id="readingCount" class="reading-count">0 readings</p>
@@ -145,7 +154,6 @@
           <button id="downloadButton" class="button button-secondary" type="button" disabled>Download CSV</button>
           <button id="clearButton" class="button button-secondary" type="button" disabled>Clear readings</button>
         </div>
-        <button id="demoButton" class="text-button demo-link" type="button">Preview demo</button>
       </section>
 
       <footer>
@@ -153,6 +161,6 @@
       </footer>
     </main>
 
-    <script type="module" src="app.js?v=20260730-workbench"></script>
+    <script type="module" src="app.js?v=20261214-pump"></script>
   </body>
 </html>

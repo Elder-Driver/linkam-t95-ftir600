@@ -180,9 +180,11 @@ The GUI automatically scans USB-RS232 ports, finds the Linkam controller by send
 
 CSV logging is off by default. Use `Choose...` to select a save location; selecting a CSV file also enables logging.
 
-### Advanced · LN₂ pump (experimental, source builds only)
+### LN₂ pump (experimental)
 
-Below Start/Stop, expand the advanced panel, select Auto or Manual 0–30 and press Apply.
+Web: below Start/Stop, choose Auto or Manual. In Manual, use + / − or type a
+level from 0 to 30. Only Apply sends the pump request.
+Desktop source build: expand Advanced, select Auto or Manual 0–30 and press Apply.
 The number beside the heading is the reported speed level, not measured flow or
 mode confirmation. A dash means unavailable. No pump command is sent on connection.
 Manual mode and speed are separate writes: a failure can leave manual mode active.

@@ -8,7 +8,11 @@ date and Worker name. Checked JSON and static entry point; verify live after CI.
 
 ### Experimental LN₂ pump panel
 
-Desktop and web: collapsed advanced panel only, explicit Apply, no startup write.
+Desktop retains the advanced panel. Web now has a dedicated visible panel
+below Stop with Auto/Manual and + / numeric input / −. Explicit Apply only.
+Removed the web demo including the query parameter. Chrome with an injected
+serial mock: checked bounds, Enter isolation, manual and auto writes, hold,
+Stop, CSV and clear, desktop and narrow views. No hardware used.
 DESY mapping: Pa or Pm then P + ASCII(48 + level); T byte 2 minus 128
 reported only in 0–30. No response interrupts the sequence; nonempty responses
 are not proof of acceptance. No change to temperature limits or program commands.
@@ -42,8 +46,8 @@ for Cloudflare Pages without disrupting the existing Python desktop builds.
   directly.
 - Hardware access uses Web Serial locally at `19200 8N1`; Cloudflare never
   receives serial data or commands.
-- Hardware mode supports desktop Chrome/Edge. Demo mode exists for UI testing
-  without a controller.
+- Hardware mode supports desktop Chrome/Edge. For offline tests inject a mock
+  Web Serial port in a test browser only.
 - CSV readings stay in memory until the operator downloads or clears them.
 - The existing desktop app remains the fallback until real-hardware browser
   testing is complete.
@@ -120,7 +124,7 @@ docs/HANDOFF.md with decisions, test results, and unfinished work before handoff
 
 ## Next steps
 
-1. Manually inspect one downloaded Demo CSV in desktop Chrome/Edge.
+1. Manually inspect one downloaded CSV in desktop Chrome/Edge.
 2. Test the Web Serial workflow on the real controller.
 3. In desktop Chrome or Edge, open `https://linkam.aaa.codes/` and test the
    Web Serial workflow on the real controller.
