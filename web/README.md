@@ -39,7 +39,8 @@ Open <http://localhost:8788>. Without a controller the page remains disconnected
 
 The LN₂ pump panel shows the reported level separately from the requested
 setting. Select Auto or choose Manual and adjust 0–30 with + / − or the keyboard.
-Only Apply sends a pump request. Verify on the controller; Stop does not send
+Only Apply sends a pump request. Auto requests controller-side regulation
+(`Pa`); the browser does not calculate pump speed. Verify on the controller; Stop does not send
 a pump reset. This experimental feature has not been verified with hardware.
 
 ## Production: Cloudflare Workers static assets

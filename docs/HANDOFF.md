@@ -14,7 +14,8 @@ date and Worker name. Checked JSON and static entry point; verify live after CI.
 ### Experimental LN₂ pump panel
 
 Desktop retains the advanced panel. Web now has a dedicated visible panel
-below Stop with Auto/Manual and + / numeric input / −. Explicit Apply only.
+below Stop with Auto/Manual and − / numeric input / +. Explicit Apply only.
+Chrome mock verified 7 → 6 → 7 and Auto sent Pa only, apart from T polling.
 Removed the web demo including the query parameter. Chrome with an injected
 serial mock: checked bounds, Enter isolation, manual and auto writes, hold,
 Stop, CSV and clear, desktop and narrow views. No hardware used.
